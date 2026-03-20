@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | Naga Chaitanya</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0f1e;
+    --navy2: #111827;
+    --navy3: #1a2540;
+    --navy4: #0d1630;
+    --gold: #c9a84c;
+    --gold2: #e8c97a;
+    --text: #e8e4dc;
+    --text-muted: #8a9ab5;
+    --border: rgba(201,168,76,0.2);
+    --green: #2ecc71;
+    --blue: #4a90d9;
+    --coral: #e07b5a;
+    --purple: #9b6ddb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,15,30,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--gold); letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted); text-decoration: none;
+    font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    padding: 8rem 4rem 3rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .page-tag {
+    display: inline-block;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid var(--border);
+    padding: 0.4rem 1rem; border-radius: 2rem; margin-bottom: 1.2rem;
+  }
+  .page-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900;
+    color: #fff; margin-bottom: 0.8rem;
+  }
+  .page-header h1 span { color: var(--gold); }
+  .page-header p { font-size: 1rem; color: var(--text-muted); max-width: 640px; }
+
+  /* ── COMPANY FILTER TABS ── */
+  .filter-bar {
+    padding: 0 4rem 2rem;
+    max-width: 1200px; margin: 0 auto;
+    overflow-x: auto;
+  }
+  .filter-scroll {
+    display: flex; gap: 0.7rem; padding-bottom: 0.5rem;
+    min-width: max-content;
+  }
+  .filter-btn {
+    padding: 0.55rem 1.2rem;
+    border: 1px solid var(--border);
+    background: transparent; color: var(--text-muted);
+    border-radius: 3rem; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.05em;
+    transition: all 0.25s; white-space: nowrap;
+  }
+  .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .filter-btn.active {
+    background: var(--gold); color: var(--navy);
+    border-color: var(--gold); font-weight: 500;
+  }
+
+  /* ── PROJECTS GRID ── */
+  .projects-container {
+    padding: 0 4rem 6rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .company-section { margin-bottom: 5rem; }
+  .company-section.hidden { display: none; }
+
+  .company-header {
+    display: flex; align-items: center; gap: 1.2rem;
+    margin-bottom: 2rem; padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .company-badge {
+    width: 44px; height: 44px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .company-header-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; color: #fff;
+  }
+  .company-header-text p { font-size: 0.82rem; color: var(--text-muted); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* ── PROJECT CARD ── */
+  .project-card {
+    background: var(--navy3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 40px rgba(201,168,76,0.1);
+  }
+
+  .card-header {
+    padding: 1.4rem 1.4rem 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700; color: #fff; line-height: 1.35;
+  }
+  .method-badge {
+    flex-shrink: 0;
+    padding: 0.25rem 0.7rem;
+    border-radius: 3rem; font-size: 0.68rem;
+    font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .method-dmaic { background: rgba(74,144,217,0.15); color: #7ab8f5; border: 1px solid rgba(74,144,217,0.3); }
+  .method-pdca  { background: rgba(46,204,113,0.12); color: #6ee09a; border: 1px solid rgba(46,204,113,0.3); }
+  .method-bsc   { background: rgba(155,109,219,0.15); color: #c09ef5; border: 1px solid rgba(155,109,219,0.3); }
+  .method-lean  { background: rgba(224,123,90,0.15); color: #f5a87a; border: 1px solid rgba(224,123,90,0.3); }
+
+  .card-body { padding: 1.2rem 1.4rem 1.4rem; }
+
+  /* ── DMAIC PHASES ── */
+  .dmaic-phases { display: flex; flex-direction: column; gap: 0.6rem; }
+  .phase {
+    display: flex; gap: 0.8rem; align-items: flex-start;
+  }
+  .phase-label {
+    flex-shrink: 0;
+    width: 68px; padding: 0.2rem 0.5rem;
+    border-radius: 3px; text-align: center;
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .ph-d { background: rgba(74,144,217,0.2); color: #7ab8f5; }
+  .ph-m { background: rgba(201,168,76,0.2); color: var(--gold2); }
+  .ph-a { background: rgba(224,123,90,0.2); color: #f5a87a; }
+  .ph-i { background: rgba(46,204,113,0.2); color: #6ee09a; }
+  .ph-c { background: rgba(155,109,219,0.2); color: #c09ef5; }
+  .phase-text { font-size: 0.83rem; color: var(--text-muted); padding-top: 0.15rem; }
+  .phase-text strong { color: var(--text); font-weight: 500; }
+
+  /* ── PDCA PHASES ── */
+  .pdca-phases { display: flex; flex-direction: column; gap: 0.6rem; }
+  .ph-plan  { background: rgba(74,144,217,0.2); color: #7ab8f5; }
+  .ph-do    { background: rgba(201,168,76,0.2); color: var(--gold2); }
+  .ph-check { background: rgba(46,204,113,0.2); color: #6ee09a; }
+  .ph-act   { background: rgba(155,109,219,0.2); color: #c09ef5; }
+
+  /* ── BSC PERSPECTIVES ── */
+  .bsc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+  .bsc-cell {
+    background: var(--navy4);
+    border: 1px solid var(--border);
+    border-radius: 6px; padding: 0.8rem;
+  }
+  .bsc-perspective {
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 0.3rem;
+  }
+  .bsc-financial { color: var(--gold); }
+  .bsc-customer  { color: #7ab8f5; }
+  .bsc-process   { color: #6ee09a; }
+  .bsc-learning  { color: #c09ef5; }
+  .bsc-text { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+  .bsc-text strong { color: var(--text); font-weight: 500; }
+
+  /* ── RESULT STRIP ── */
+  .result-strip {
+    margin-top: 1rem; padding: 0.7rem 1rem;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 6px;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .result-strip span { font-size: 0.82rem; color: var(--gold2); }
+  .result-strip strong { font-weight: 500; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(5,8,18,0.92); backdrop-filter: blur(8px);
+    padding: 2rem; overflow-y: auto;
+    align-items: flex-start; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--navy3); border: 1px solid var(--gold);
+    border-radius: 12px; max-width: 700px; width: 100%;
+    margin: auto; overflow: hidden;
+    animation: modalIn 0.3s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .modal-head {
+    padding: 2rem 2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .modal-head h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; color: #fff; max-width: 88%;
+  }
+  .modal-close {
+    background: none; border: none; color: var(--text-muted);
+    font-size: 1.5rem; cursor: pointer; line-height: 1;
+    transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--gold); }
+  .modal-body { padding: 1.8rem 2rem 2rem; }
+  .modal-section { margin-bottom: 1.4rem; }
+  .modal-section-title {
+    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.6rem;
+  }
+  .modal-section p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.8; }
+  .modal-section p strong { color: var(--text); font-weight: 500; }
+  .tools-list {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem;
+  }
+  .tool-chip {
+    background: var(--navy4); border: 1px solid var(--border);
+    border-radius: 3rem; padding: 0.25rem 0.75rem;
+    font-size: 0.75rem; color: var(--text-muted);
+  }
+  .impact-stat {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; color: var(--gold); font-weight: 700; margin-right: 0.5rem;
+  }
+  .impact-desc { font-size: 0.85rem; color: var(--text-muted); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .page-header, .filter-bar, .projects-container { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .bsc-grid { grid-template-columns: 1fr; }
+    .modal-overlay { padding: 1rem; }
+    .modal-head, .modal-body { padding: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">Naga Chaitanya</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li>
+    <li><a href="index.html#certifications">Certifications</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-tag">Process Improvement Portfolio</div>
+  <h1>Projects by <span>Company</span></h1>
+  <p>A curated portfolio of Continuous Improvement projects across 7 companies — structured in DMAIC, PDCA, and Balanced Scorecard frameworks.</p>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="filter-scroll">
+    <button class="filter-btn active" onclick="filterCompany('all')">All Companies</button>
+    <button class="filter-btn" onclick="filterCompany('icertis')">ICERTIS</button>
+    <button class="filter-btn" onclick="filterCompany('ingram')">Ingram Micro</button>
+    <button class="filter-btn" onclick="filterCompany('iff')">IFF</button>
+    <button class="filter-btn" onclick="filterCompany('quickheal')">Quick Heal</button>
+    <button class="filter-btn" onclick="filterCompany('saintgobain')">Saint Gobain</button>
+    <button class="filter-btn" onclick="filterCompany('aditya')">Aditya Birla</button>
+    <button class="filter-btn" onclick="filterCompany('jkcement')">JK Cement</button>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="projects-container">
+
+  <!-- ══════════════════════════════ ICERTIS ══════════════════════════════ -->
+  <div class="company-section" data-company="icertis">
+    <div class="company-header">
+      <div class="company-badge" style="background:rgba(74,144,217,0.15);border:1px solid rgba(74,144,217,0.3);">🏢</div>
+      <div class="company-header-text">
+        <h2>ICERTIS Solutions Pvt Ltd</h2>
+        <p>Lead Consultant – Delivery Excellence & PMO &nbsp;·&nbsp; Aug 2022 – Present &nbsp;·&nbsp; Pune</p>
+      </div>
+    </div>
+    <div class="projects-grid">
+
+      <!-- P1: DMAIC - Reporting Automation -->
+      <div class="project-card" onclick="openModal('icertis-1')">
+        <div class="card-header">
+          <div class="card-title">Operational Reporting Automation & Governance Redesign</div>
+          <span class="method-badge method-dmaic">DMAIC</span>
+        </div>
+        <div class="card-body">
+          <div class="dmaic-phases">
+            <div class="phase"><span class="phase-label ph-d">Define</span><div class="phase-text">Reporting cycle taking <strong>3+ days</strong>; no standardized templates across PMO teams</div></div>
+            <div class="phase"><span class="phase-label ph-m">Measure</span><div class="phase-text">Baseline: <strong>18 manual touchpoints</strong>, 4 different formats, avg. 72 hrs to publish</div></div>
+            <div class="phase"><span class="phase-label ph-a">Analyze</span><div class="phase-text">Root cause: redundant data pulls, no single source of truth, approval bottlenecks</div></div>
+            <div class="phase"><span class="phase-label ph-i">Improve</span><div class="phase-text">Implemented <strong>DMAIC-driven workflow automation</strong> + unified governance dashboard</div></div>
+            <div class="phase"><span class="phase-label ph-c">Control</span><div class="phase-text">SLA-based control plan, weekly audit cadence, owner accountability matrix</div></div>
+          </div>
+          <div class="result-strip">🎯 <span><strong>60% reduction</strong> in operational reporting effort; revenue predictability improved</span></div>
+        </div>
+      </div>
+
+      <!-- P2: BSC - On-Time Delivery -->
+      <div class="project-card" onclick="openModal('icertis-2')">
+        <div class="card-header">
+          <div class="card-title">SLA Stage-Gate Controls for On-Time Delivery Improvement</div>
+          <span class="method-badge method-bsc">BSC</span>
+        </div>
+        <div class="card-body">
+          <div class="bsc-grid">
+            <div class="bsc-cell"><div class="bsc-perspective bsc-financial">Financial</div><div class="bsc-text">Reduced revenue leakage from SLA breaches; <strong>improved predictability</strong> in contract fulfilment</div></div>
+            <div class="bsc-cell"><div class="bsc-perspective bsc-customer">Customer</div><div class="bsc-text">On-time delivery raised from <strong>68% → 88%</strong> via escalation governance</div></div>
+            <div class="bsc-cell"><div class="bsc-perspective bsc-process">Internal Process</div><div class="bsc-text">Stage-gate controls deployed at <strong>5 delivery milestones</strong>; RAID standardized</div></div>
+            <div class="bsc-cell"><div class="bsc-perspective bsc-learning">Learning & Growth</div><div class="bsc-text">PMO team trained in SLA governance; PDCA embedded in sprint retrospectives</div></div>
+          </div>
+          <div class="result-strip">🎯 <span>On-time delivery <strong>+20 percentage points</strong> within 6 months</span></div>
+        </div>
+      </div>
+
+      <!-- P3: PDCA - PMO Maturity -->
+      <div class="project-card" onclick="openModal('icertis-3')">
+        <div class="card-header">
+          <div class="card-title">PMO Maturity Elevation via Lean Governance Framework</div>
+          <span class="method-badge method-pdca">PDCA</span>
+        </div>
+        <div class="card-body">
+          <div class="pdca-phases">
+            <div class="phase"><span class="phase-label ph-plan">Plan</span><div class="phase-text">Assessed PMO maturity gaps; defined Lean governance KPIs and Kaizen facilitation roadmap</div></div>
+            <div class="phase"><span class="phase-label ph-do">Do</span><div class="phase-text">Deployed PDCA cycles across <strong>global delivery teams</strong>; launched structured Kaizen sessions</div></div>
+            <div class="phase"><span class="phase-label ph-check">Check</span><div class="phase-text">Monitored PMO maturity score quarterly; tracked <strong>VSM and RAID improvements</strong></div></div>
+            <div class="phase"><span class="phase-label ph-act">Act</span><div class="phase-text">Scaled governance model to 3 additional regions; reduced process variation by <strong>30%</strong></div></div>
+          </div>
+          <div class="result-strip">🎯 <span><strong>30% reduction</strong> in process variation; PMO maturity elevated to Level 3+</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ INGRAM MICRO ══════════════════════════════ -->
+  <div class="company-section" data-company="ingram">
+    <div class="company-header">
+      <div class="company-badge" style="background:rgba(46,204,113,0.12);border:1px solid rgba(46,204,113,0.3);">📦</div>
+      <div class="company-header-text">
+        <h2>Ingram Micro India Pvt Ltd</h2>
+        <p>Senior Manager – Business Process Excellence &nbsp;·&nbsp; Feb 2021 – Jul 2022 &nbsp;·&nbsp; Mumbai</p>
+      </div>
+    </div>
+    <div class="projects-grid">
+
+      <!-- Lean Cost Deployment -->
+      <div class="project-card" onclick="openModal('ingram-1')">
+        <div class="card-header">
+          <div class="card-title">Lean Cost Deployment & Waste Elimination Program</div>
+          <span class="method-badge method-dmaic">DMAIC</span>
+        </div>
+        <div class="card-body">
+          <div class="dmaic-phases">
+            <div class="phase"><span class="phase-label ph-d">Define</span><div class="phase-text">Scope: <strong>distribution operations Opex</strong>; target 3% cost reduction via VSM-identified waste</div></div>
+            <div class="phase"><span class="phase-label ph-m">Measure</span><div class="phase-text">Mapped 12 value streams; quantified <strong>8 waste categories</strong> using Pareto analysis</div></div>
+            <div class="phase"><span class="phase-label ph-a">Analyze</span><div class="phase-text">Identified top 3 cost drivers: rework loops, excess inventory buffers, manual handoffs</div></div>
+            <div class="phase"><span class="phase-label ph-i">Improve</span><div class="phase-text">Eliminated non-value-added steps; deployed <strong>pull-based flow</strong> across warehouse operations</div></div>
+            <div class="phase"><span class="phase-label ph-c">Control</span><div class="phase-text">VSM review monthly; cost dashboard integrated into Daily Management System</div></div>
+          </div>
+          <div class="result-strip">🎯 <span><strong>3.5% Opex savings</strong> delivered; waste categories reduced from 8 to 3</span></div>
+        </div>
+      </div>
+
+      <!-- SQDP Dashboard -->
+      <div class="project-card" onclick="openModal('ingram-2')">
+        <div class="card-header">
+          <div class="card-title">SQDP Dashboard & Daily Management System Deployment</div>
+          <span class="method-badge method-pdca">PDCA</span>
+        </div>
+        <div class="card-body">
+          <div class="pdca-phases">
+            <div class="phase"><span class="phase-label ph-plan">Plan</span><div class="phase-text">Defined Safety, Quality, Delivery, Productivity (SQDP) KPIs across 4 operational sites</div></div>
+            <div class="phase"><span class="phase-label ph-do">Do</span><div class="phase-text">Built <strong>real-time SQDP dashboard</strong>; launched daily stand-up governance at each site</div></div>
+            <div class="phase"><span class="phase-label ph-check">Check</span><div class="phase-text">Weekly trend review; anomalies escalated via tiered response protocol</div></div>
+            <div class="phase"><span class="phase-label ph-act">Act</span><div class="phase-text">Standardized DMS across all sites; integrated with DMAIC project pipeline</div></div>
+          </div>
+          <div class="result-strip">🎯 <span>Service stability improved; <strong>100% site coverage</strong> with real-time performance visibility</span></div>
+        </div>
+      </div>
+
+      <!-- Belt Mentoring -->
+      <div class="project-card" onclick="openModal('ingram-3')">
+        <div class="card-header">
+          <div class="card-title">Green Belt & Black Belt CI Capability Building Program</div>
+          <span class="method-badge method-bsc">BSC</span>
+        </div>
+        <div class="card-body">
+          <div class="bsc-grid">
+            <div class="bsc-cell"><div class="bsc-perspective bsc-financial">Financial</div><div class="bsc-text">Belt projects generated <strong>₹ measurable savings</strong>; FMEA reduced rework costs</div></div>
+            <div class="bsc-cell"><div class="bsc-perspective bsc-customer">Customer</div><div class="bsc-text">Cross-functional workflows standardized; <strong>FMEA risk mitigation</strong> improved service reliability</div></div>
+            <div class="bsc-cell"><div class="bsc-perspective bsc-process">Internal Process</div><div class="bsc-text">DMAIC-led process redesigns delivered across <strong>5 GB + 3 BB projects</strong></div></div>
+            <div class="bsc-cell"><div class="bsc-perspective bsc-learning">Learning & Growth</div><div class="bsc-text">8 certified practitioners; structured problem-solving capability institutionalized</div></div>
+          </div>
+          <div class="result-strip">🎯 <span>Mentored <strong>8 Belt projects</strong>; CI capability embedded across 4 business units</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ IFF ══════════════════════════════ -->
+  <div class="company-section" data-company="iff">
+    <div class="company-header">
+      <div class="company-badge" style="background:rgba(224,123,90,0.15);border:1px solid rgba(224,123,90,0.3);">🌿</div>
+      <div class="company-header-text">
+        <h2>International Flavors & Fragrances</h2>
+        <p>Process Excellence CI &nbsp;·&nbsp; Nov 2019 – Feb 2021 &nbsp;·&nbsp; Chennai</p>
+      </div>
+    </div>
+    <div class="projects-grid">
+
+      <!-- Cost of Poor Quality -->
+      <div class="project-card" onclick="openModal('iff-1')">
+        <div class="card-header">
+          <div class="card-title">Cost of Poor Quality (COPQ) Reduction via KPI-KMI-KAI Governance</div>
+          <span class="method-badge method-dmaic">DMAIC</span>
+        </div>
+        <div class="card-body">
+          <div class="dmaic-phases">
+            <div class="phase"><span class="phase-label ph-d">Define</span><div class="phase-text">Charter: reduce <strong>COPQ in specialty chemical production</strong>; CTQ = batch rejection rate & rework cost</div></div>
+            <div class="phase"><span class="phase-label ph-m">Measure</span><div class="phase-text">Baseline COPQ measured across KPI (outcome), KMI (monitoring), KAI (action) hierarchy</div></div>
+            <div class="phase"><span class="phase-label ph-a">Analyze</span><div class="phase-text">Fishbone + 5 Why: top 3 root causes in <strong>raw material variability and process temperature control</strong></div></div>
+            <div class="phase"><span class="phase-label ph-i">Improve</span><div class="phase-text">Deployed SPC control charts; real-time Cp/Cpk monitoring for critical process parameters</div></div>
+            <div class="phase"><span class="phase-label ph-c">Control</span><div class="phase-text">KPI-KMI-KAI governance framework sustained; monthly COPQ review cadence established</div></div>
+          </div>
+          <div class="result-strip">🎯 <span>Operational loss exposure significantly <strong>reduced</strong>; batch rejection rate controlled within ±1σ</span></div>
+        </div>
+      </div>
+
+      <!-- CSAT / CTQ -->
+      <div class="project-card" onclick="openModal('iff-2')">
+        <div class="card-header">
+          <div class="card-title">CSAT Improvement via CTQ Alignment & Root Cause Elimination</div>
+          <span class="method-badge method-bsc">BSC</span>
+        </div>
+        <div class="card-body">
+          <div class="bsc-grid">
+            <div class="bsc-cell"><div class="bsc-perspective bsc-financial">Financial</div><div class="bsc-text">Reduced cost of customer complaints and <strong>error-related rework</strong> across product lines</div></div>
+            <div class="bsc-cell"><div class="bsc-perspective bsc-customer">Customer</div><div class="bsc-text">CSAT improved; error rates reduced via <strong>DMAIC root cause elimination</strong></div></div>
+            <div class="bsc-cell"><div class="bsc-perspective bsc-process">Internal Process</div><div class="bsc-text">CTQ tree deployed; <strong>Balanced Scorecard</strong> and SPC capability monitoring strengthened</div></div>
+            <div class="bsc-cell"><div class="bsc-perspective bsc-learning">Learning & Growth</div><div class="bsc-text">Digital Kaizen tracking platform deployed; <strong>CI adoption</strong> increased measurably</div></div>
+          </div>
+          <div class="result-strip">🎯 <span>CSAT scores improved; <strong>digital Kaizen platform</strong> accelerated idea-to-impact cycle</span></div>
+        </div>
+      </div>
+
+      <!-- Balanced Scorecard -->
+      <div class="project-card" onclick="openModal('iff-3')">
+        <div class="card-header">
+          <div class="card-title">Balanced Scorecard & Process Capability Governance Deployment</div>
+          <span class="method-badge method-pdca">PDCA</span>
+        </div>
+        <div class="card-body">
+          <div class="pdca-phases">
+            <div class="phase"><span class="phase-label ph-plan">Plan</span><div class="phase-text">Designed BSC framework with 16 KPIs across 4 perspectives for plant operations</div></div>
+            <div class="phase"><span class="phase-label ph-do">Do</span><div class="phase-text">Rolled out <strong>Cp/Cpk monitoring</strong> at 8 critical process parameters; SPC charts deployed</div></div>
+            <div class="phase"><span class="phase-label ph-check">Check</span><div class="phase-text">Capability reviews weekly; <strong>out-of-control actions (OCAP)</strong> triggered automatically</div></div>
+            <div class="phase"><span class="phase-label ph-act">Act</span><div class="phase-text">BSC updated quarterly; governance model replicated to 2 additional production lines</div></div>
+          </div>
+          <div class="result-strip">🎯 <span>Process governance <strong>fully standardized</strong>; Cpk consistently above 1.33 on critical parameters</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ QUICK HEAL ══════════════════════════════ -->
+  <div class="company-section" data-company="quickheal">
+    <div class="company-header">
+      <div class="company-badge" style="background:rgba(155,109,219,0.15);border:1px solid rgba(155,109,219,0.3);">🛡️</div>
+      <div class="company-header-text">
+        <h2>Quick Heal Technologies</h2>
+        <p>Business Excellence Manager &nbsp;·&nbsp; Aug 2018 – Nov 2019 &nbsp;·&nbsp; Pune</p>
+      </div>
+    </div>
+    <div class="projects-grid">
+
+      <!-- Lifecycle Cost -->
+      <div class="project-card" onclick="openModal('qh-1')">
+        <div class="card-header">
+          <div class="card-title">Lifecycle Cost Optimization via Lean Diagnostics & ROI Prioritization</div>
+          <span class="method-badge method-dmaic">DMAIC</span>
+        </div>
+        <div class="card-body">
+          <div class="dmaic-phases">
+            <div class="phase"><span class="phase-label ph-d">Define</span><div class="phase-text">Scope: <strong>IT product lifecycle cost</strong>; CTQ = cost per delivery unit, time-to-resolve for support</div></div>
+            <div class="phase"><span class="phase-label ph-m">Measure</span><div class="phase-text">Lean diagnostic across 6 core processes; waste quantified via <strong>swimlane VSM</strong></div></div>
+            <div class="phase"><span class="phase-label ph-a">Analyze</span><div class="phase-text">Pareto: top 20% of process steps driving 80% of lifecycle cost identified</div></div>
+            <div class="phase"><span class="phase-label ph-i">Improve</span><div class="phase-text"><strong>RPA-enabled redesign</strong> of 3 manual-heavy workflows; Poka-Yoke error-proofing deployed</div></div>
+            <div class="phase"><span class="phase-label ph-c">Control</span><div class="phase-text">ROI-prioritized improvement backlog maintained; quarterly cost variance review</div></div>
+          </div>
+          <div class="result-strip">🎯 <span>Lifecycle cost structures <strong>optimized</strong>; manual bottlenecks eliminated via RPA</span></div>
+        </div>
+      </div>
+
+      <!-- CTQ KPI Framework -->
+      <div class="project-card" onclick="openModal('qh-2')">
+        <div class="card-header">
+          <div class="card-title">CTQ-Based Executive KPI Framework for Decision Intelligence</div>
+          <span class="method-badge method-bsc">BSC</span>
+        </div>
+        <div class="card-body">
+          <div class="bsc-grid">
+            <div class="bsc-cell"><div class="bsc-perspective bsc-financial">Financial</div><div class="bsc-text">ROI-linked KPIs enabled <strong>data-driven budget prioritization</strong>; reduced low-value spend</div></div>
+            <div class="bsc-cell"><div class="bsc-perspective bsc-customer">Customer</div><div class="bsc-text"><strong>CTQ tree</strong> mapped to customer pain points; executive dashboards built on customer impact metrics</div></div>
+            <div class="bsc-cell"><div class="bsc-perspective bsc-process">Internal Process</div><div class="bsc-text">DMAIC + Green Belt mentoring institutionalized; <strong>sustainable CI culture</strong> embedded</div></div>
+            <div class="bsc-cell"><div class="bsc-perspective bsc-learning">Learning & Growth</div><div class="bsc-text">Executive team upskilled in <strong>data-driven decision making</strong>; KPI literacy improved</div></div>
+          </div>
+          <div class="result-strip">🎯 <span>Executive visibility strengthened; <strong>CTQ KPI framework</strong> adopted enterprise-wide</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ SAINT GOBAIN ══════════════════════════════ -->
+  <div class="company-section" data-company="saintgobain">
+    <div class="company-header">
+      <div class="company-badge" style="background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);">🏭</div>
+      <div class="company-header-text">
+        <h2>Saint Gobain India Pvt. Ltd</h2>
+        <p>Process Excellence Manager &nbsp;·&nbsp; Nov 2016 – Jul 2018 &nbsp;·&nbsp; Bharuch</p>
+      </div>
+    </div>
+    <div class="projects-grid">
+
+      <!-- OEE TPM -->
+      <div class="project-card" onclick="openModal('sg-1')">
+        <div class="card-header">
+          <div class="card-title">OEE Improvement via TPM Deployment & Lean Flow Optimization</div>
+          <span class="method-badge method-pdca">PDCA</span>
+        </div>
+        <div class="card-body">
+          <div class="pdca-phases">
+            <div class="phase"><span class="phase-label ph-plan">Plan</span><div class="phase-text">OEE baseline assessed; <strong>TPM pillars mapped</strong> to equipment criticality; targets set per line</div></div>
+            <div class="phase"><span class="phase-label ph-do">Do</span><div class="phase-text">Deployed Autonomous Maintenance, Focused Improvement, and <strong>Planned Maintenance</strong> pillars</div></div>
+            <div class="phase"><span class="phase-label ph-check">Check</span><div class="phase-text">OEE tracked weekly; <strong>MTBF / MTTR</strong> trending monitored per asset category</div></div>
+            <div class="phase"><span class="phase-label ph-act">Act</span><div class="phase-text">Lean flow redesign post-TPM; buffer inventories reduced; <strong>throughput increased</strong></div></div>
+          </div>
+          <div class="result-strip">🎯 <span>OEE and asset productivity <strong>measurably improved</strong>; chronic breakdowns eliminated</span></div>
+        </div>
+      </div>
+
+      <!-- Six Sigma DMAIC Variation -->
+      <div class="project-card" onclick="openModal('sg-2')">
+        <div class="card-header">
+          <div class="card-title">Process Capability Improvement via Six Sigma DMAIC Projects</div>
+          <span class="method-badge method-dmaic">DMAIC</span>
+        </div>
+        <div class="card-body">
+          <div class="dmaic-phases">
+            <div class="phase"><span class="phase-label ph-d">Define</span><div class="phase-text">Problem: high variation in glass coating thickness; CTQ = <strong>Cpk ≥ 1.33</strong> on critical dimensions</div></div>
+            <div class="phase"><span class="phase-label ph-m">Measure</span><div class="phase-text">SPC data collected across 4 production shifts; <strong>Gage R&R</strong> performed for measurement validation</div></div>
+            <div class="phase"><span class="phase-label ph-a">Analyze</span><div class="phase-text">5 Why + RCA: speed variation and coating viscosity as primary X-factors</div></div>
+            <div class="phase"><span class="phase-label ph-i">Improve</span><div class="phase-text">Standard Work updated; <strong>process parameters locked</strong> with Poka-Yoke interlocks</div></div>
+            <div class="phase"><span class="phase-label ph-c">Control</span><div class="phase-text">SPC control charts active; daily shift handover checklist deployed; Cpk sustained</div></div>
+          </div>
+          <div class="result-strip">🎯 <span>Process variation <strong>reduced significantly</strong>; Cpk consistently ≥ 1.33 achieved</span></div>
+        </div>
+      </div>
+
+      <!-- Kaizen -->
+      <div class="project-card" onclick="openModal('sg-3')">
+        <div class="card-header">
+          <div class="card-title">Shop-Floor Kaizen Events & Lean Capability Workshops</div>
+          <span class="method-badge method-pdca">PDCA</span>
+        </div>
+        <div class="card-body">
+          <div class="pdca-phases">
+            <div class="phase"><span class="phase-label ph-plan">Plan</span><div class="phase-text">Annual Kaizen calendar designed; <strong>12 focused improvement events</strong> planned across 3 production areas</div></div>
+            <div class="phase"><span class="phase-label ph-do">Do</span><div class="phase-text">Cross-functional Kaizen blitzes executed; 5S and <strong>Standard Work</strong> implemented per event</div></div>
+            <div class="phase"><span class="phase-label ph-check">Check</span><div class="phase-text">Before/after metrics tracked; idea closure rate and <strong>savings per event</strong> reviewed</div></div>
+            <div class="phase"><span class="phase-label ph-act">Act</span><div class="phase-text">Best practices horizontally deployed; Kaizen culture embedded in team performance metrics</div></div>
+          </div>
+          <div class="result-strip">🎯 <span>Shop-floor CI capability <strong>strengthened</strong>; Kaizen culture embedded across production lines</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ ADITYA BIRLA ══════════════════════════════ -->
+  <div class="company-section" data-company="aditya">
+    <div class="company-header">
+      <div class="company-badge" style="background:rgba(46,204,113,0.12);border:1px solid rgba(46,204,113,0.3);">⚡</div>
+      <div class="company-header-text">
+        <h2>Aditya Birla Group</h2>
+        <p>Operational Excellence Lead &nbsp;·&nbsp; Jan 2012 – Oct 2016 &nbsp;·&nbsp; Anantapur</p>
+      </div>
+    </div>
+    <div class="projects-grid">
+
+      <!-- WCM -->
+      <div class="project-card" onclick="openModal('ab-1')">
+        <div class="card-header">
+          <div class="card-title">World Class Manufacturing Cost Deployment Program</div>
+          <span class="method-badge method-bsc">BSC</span>
+        </div>
+        <div class="card-body">
+          <div class="bsc-grid">
+            <div class="bsc-cell"><div class="bsc-perspective bsc-financial">Financial</div><div class="bsc-text"><strong>WCM cost deployment</strong> identified and prioritized top loss categories; productivity improved</div></div>
+            <div class="bsc-cell"><div class="bsc-perspective bsc-customer">Customer</div><div class="bsc-text">Operational reliability enhanced via <strong>Balanced Scorecard governance</strong>; delivery performance transparent</div></div>
+            <div class="bsc-cell"><div class="bsc-perspective bsc-process">Internal Process</div><div class="bsc-text">FMEA + Control Charts implemented; <strong>process standardization</strong> across 3 production lines</div></div>
+            <div class="bsc-cell"><div class="bsc-perspective bsc-learning">Learning & Growth</div><div class="bsc-text">Cross-site CI capability using <strong>PDCA + 7 QC tools</strong>; multi-site deployment model</div></div>
+          </div>
+          <div class="result-strip">🎯 <span>Significant productivity and cost improvements delivered via <strong>WCM framework</strong></span></div>
+        </div>
+      </div>
+
+      <!-- FMEA Control -->
+      <div class="project-card" onclick="openModal('ab-2')">
+        <div class="card-header">
+          <div class="card-title">FMEA & Control Chart Deployment for Process Standardization</div>
+          <span class="method-badge method-dmaic">DMAIC</span>
+        </div>
+        <div class="card-body">
+          <div class="dmaic-phases">
+            <div class="phase"><span class="phase-label ph-d">Define</span><div class="phase-text">Scope: high failure rate in <strong>textile manufacturing process</strong>; CTQ = defect rate per 1000 units</div></div>
+            <div class="phase"><span class="phase-label ph-m">Measure</span><div class="phase-text">Baseline defect rate measured; <strong>7 QC tools</strong> used for stratified data analysis</div></div>
+            <div class="phase"><span class="phase-label ph-a">Analyze</span><div class="phase-text">FMEA risk matrix completed; <strong>RPN-prioritized</strong> failure modes identified for action</div></div>
+            <div class="phase"><span class="phase-label ph-i">Improve</span><div class="phase-text">Control limits reset; Standard Work revised; <strong>Poka-Yoke</strong> devices installed at critical stations</div></div>
+            <div class="phase"><span class="phase-label ph-c">Control</span><div class="phase-text">SPC Control Charts active; FMEA reviewed bi-annually; cross-site model replicated</div></div>
+          </div>
+          <div class="result-strip">🎯 <span>Defect rate controlled; control systems <strong>strengthened</strong> across 3 production sites</span></div>
+        </div>
+      </div>
+
+      <!-- PDCA CI Culture -->
+      <div class="project-card" onclick="openModal('ab-3')">
+        <div class="card-header">
+          <div class="card-title">Cross-Site CI Capability Building Using PDCA & 7 QC Tools</div>
+          <span class="method-badge method-pdca">PDCA</span>
+        </div>
+        <div class="card-body">
+          <div class="pdca-phases">
+            <div class="phase"><span class="phase-label ph-plan">Plan</span><div class="phase-text">Capability assessment at 3 sites; <strong>structured CI curriculum</strong> designed using 7 QC tools</div></div>
+            <div class="phase"><span class="phase-label ph-do">Do</span><div class="phase-text">Trained 40+ operators and engineers; PDCA problem-solving embedded in <strong>daily management</strong></div></div>
+            <div class="phase"><span class="phase-label ph-check">Check</span><div class="phase-text">Capability maturity scored quarterly; project closure rate and <strong>savings tracked</strong> per site</div></div>
+            <div class="phase"><span class="phase-label ph-act">Act</span><div class="phase-text">Best-practice site became internal benchmark; knowledge transferred across the group</div></div>
+          </div>
+          <div class="result-strip">🎯 <span>Cross-site CI capability <strong>built and sustained</strong>; 40+ practitioners trained</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ JK CEMENT ══════════════════════════════ -->
+  <div class="company-section" data-company="jkcement">
+    <div class="company-header">
+      <div class="company-badge" style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);">🏗️</div>
+      <div class="company-header-text">
+        <h2>JK Cement</h2>
+        <p>Project Engineer &nbsp;·&nbsp; Aug 2008 – Jan 2012 &nbsp;·&nbsp; Mudhol</p>
+      </div>
+    </div>
+    <div class="projects-grid">
+
+      <!-- CPM Project Cost -->
+      <div class="project-card" onclick="openModal('jk-1')">
+        <div class="card-header">
+          <div class="card-title">Project Cost Control via CPM Scheduling & Variance Analysis</div>
+          <span class="method-badge method-pdca">PDCA</span>
+        </div>
+        <div class="card-body">
+          <div class="pdca-phases">
+            <div class="phase"><span class="phase-label ph-plan">Plan</span><div class="phase-text">CPM network diagram developed for <strong>capital project execution</strong>; critical path identified and budgeted</div></div>
+            <div class="phase"><span class="phase-label ph-do">Do</span><div class="phase-text">Milestone governance enforced; weekly cost tracking vs. baseline using <strong>variance analysis</strong></div></div>
+            <div class="phase"><span class="phase-label ph-check">Check</span><div class="phase-text">Schedule performance index (SPI) and <strong>cost performance index (CPI)</strong> tracked fortnightly</div></div>
+            <div class="phase"><span class="phase-label ph-act">Act</span><div class="phase-text">Re-baselining on scope changes; lessons learned documented for future project templates</div></div>
+          </div>
+          <div class="result-strip">🎯 <span>Project cost adherence <strong>improved</strong>; structured CPM scheduling became standard practice</span></div>
+        </div>
+      </div>
+
+      <!-- QC Compliance -->
+      <div class="project-card" onclick="openModal('jk-2')">
+        <div class="card-header">
+          <div class="card-title">Quality Compliance System via QC Checklists & Risk Mitigation</div>
+          <span class="method-badge method-bsc">BSC</span>
+        </div>
+        <div class="card-body">
+          <div class="bsc-grid">
+            <div class="bsc-cell"><div class="bsc-perspective bsc-financial">Financial</div><div class="bsc-text">Reduced rework and <strong>non-conformance costs</strong> through early-stage quality gates</div></div>
+            <div class="bsc-cell"><div class="bsc-perspective bsc-customer">Customer</div><div class="bsc-text">Structured <strong>QC checklists</strong> ensured compliance with project specs and client handover standards</div></div>
+            <div class="bsc-cell"><div class="bsc-perspective bsc-process">Internal Process</div><div class="bsc-text"><strong>Process mapping</strong> and milestone governance strengthened execution discipline</div></div>
+            <div class="bsc-cell"><div class="bsc-perspective bsc-learning">Learning & Growth</div><div class="bsc-text">Foundational <strong>Lean and structured problem-solving</strong> mindset developed; applied to all projects</div></div>
+          </div>
+          <div class="result-strip">🎯 <span>Quality compliance ensured; <strong>foundational CI mindset</strong> established for career-long application</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+<!-- END PROJECTS CONTAINER -->
+
+<!-- ══════════════════════════════ MODAL ══════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-head">
+      <h3 id="modalTitle">Project Detail</h3>
+      <button class="modal-close" onclick="closeModalDirect()">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ── PROJECT DATA ──
+const projects = {
+  'icertis-1': {
+    title: 'Operational Reporting Automation & Governance Redesign',
+    company: 'ICERTIS Solutions Pvt Ltd',
+    method: 'DMAIC',
+    problem: 'PMO reporting took 3+ days per cycle with 18 manual touchpoints across inconsistent formats. Revenue forecasts were delayed and error-prone.',
+    tools: ['DMAIC', 'Value Stream Mapping', 'RAID', 'Workflow Automation', 'Governance Framework', 'Control Plan'],
+    impact: '60%',
+    impactDesc: 'reduction in operational reporting effort',
+    result: 'Revenue predictability improved significantly. Governance standardized across all global delivery teams. Reporting cycle reduced from 72 hours to under 29 hours.',
+    duration: '6 months',
+    team: 'PMO Team, IT, Finance'
+  },
+  'icertis-2': {
+    title: 'SLA Stage-Gate Controls for On-Time Delivery Improvement',
+    company: 'ICERTIS Solutions Pvt Ltd',
+    method: 'Balanced Scorecard',
+    problem: 'On-time delivery was at 68% — below the 85% SLA commitment. Escalation protocols were informal and inconsistent across delivery teams.',
+    tools: ['Balanced Scorecard', 'Stage-Gate Model', 'SLA Framework', 'Escalation Matrix', 'PDCA'],
+    impact: '68% → 88%',
+    impactDesc: 'on-time delivery improvement',
+    result: '20-percentage-point gain in OTD within 6 months. SLA breach incidents reduced by over half. Client satisfaction scores improved.',
+    duration: '6 months',
+    team: 'Delivery Managers, PMO, Client Success'
+  },
+  'icertis-3': {
+    title: 'PMO Maturity Elevation via Lean Governance Framework',
+    company: 'ICERTIS Solutions Pvt Ltd',
+    method: 'PDCA',
+    problem: 'PMO maturity was at Level 2 (ad hoc). No structured Kaizen pipeline, inconsistent Lean adoption across global delivery regions.',
+    tools: ['PDCA', 'Kaizen', 'VSM', 'RAID Standardization', 'Control Plan', 'Lean Governance'],
+    impact: '30%',
+    impactDesc: 'reduction in process variation',
+    result: 'PMO elevated to Level 3+ maturity. Lean governance scaled to 3 international regions. Process variation reduced by 30%.',
+    duration: '12 months',
+    team: 'Global PMO, Delivery Leads, Regional Managers'
+  },
+  'ingram-1': {
+    title: 'Lean Cost Deployment & Waste Elimination Program',
+    company: 'Ingram Micro India Pvt Ltd',
+    method: 'DMAIC',
+    problem: 'Distribution operations had high Opex due to unidentified waste categories. No structured cost deployment framework existed.',
+    tools: ['DMAIC', 'VSM', 'Pareto Analysis', 'Pull System', 'Daily Management System', 'Waste Analysis'],
+    impact: '3.5%',
+    impactDesc: 'Opex savings delivered',
+    result: 'Waste categories reduced from 8 to 3 active ones. Pull-based flow implemented across warehouse operations. Cost savings sustained.',
+    duration: '9 months',
+    team: 'Operations, Warehouse, Finance, Procurement'
+  },
+  'ingram-2': {
+    title: 'SQDP Dashboard & Daily Management System Deployment',
+    company: 'Ingram Micro India Pvt Ltd',
+    method: 'PDCA',
+    problem: 'No unified real-time visibility across 4 operational sites. Service stability issues went undetected until customer escalation.',
+    tools: ['SQDP Framework', 'Daily Management System', 'KPI Dashboard', 'PDCA', 'Tiered Escalation'],
+    impact: '100%',
+    impactDesc: 'site coverage with real-time visibility',
+    result: 'All 4 sites live on SQDP dashboards. Daily stand-up governance standardized. Anomalies detected and resolved within 24 hours vs. 5+ days previously.',
+    duration: '4 months',
+    team: 'Site Managers, Operations, IT'
+  },
+  'ingram-3': {
+    title: 'Green Belt & Black Belt CI Capability Building Program',
+    company: 'Ingram Micro India Pvt Ltd',
+    method: 'Balanced Scorecard',
+    problem: 'No internal belt-certified practitioners. CI projects were consultant-led with no knowledge transfer or internal ownership.',
+    tools: ['DMAIC', 'FMEA', 'Green Belt Methodology', 'Black Belt Projects', 'Mentoring Framework'],
+    impact: '8',
+    impactDesc: 'Belt projects mentored (5 GB + 3 BB)',
+    result: 'Structured problem-solving capability institutionalized. 8 practitioners certified. CI ownership transferred internally across 4 business units.',
+    duration: '18 months',
+    team: 'CI Team, HR, Cross-functional Project Owners'
+  },
+  'iff-1': {
+    title: 'Cost of Poor Quality (COPQ) Reduction via KPI-KMI-KAI Governance',
+    company: 'International Flavors & Fragrances',
+    method: 'DMAIC',
+    problem: 'High COPQ in specialty chemical production with no structured governance to separate outcome KPIs from monitoring and action indicators.',
+    tools: ['DMAIC', 'COPQ Analysis', 'KPI-KMI-KAI Framework', 'SPC', 'Cp/Cpk', 'Fishbone', '5 Why'],
+    impact: 'Controlled',
+    impactDesc: 'batch rejection rate within ±1σ',
+    result: 'COPQ governance framework established. Batch rejection rate controlled within statistical limits. Monthly COPQ review cadence operational.',
+    duration: '8 months',
+    team: 'Quality, Production, R&D, Finance'
+  },
+  'iff-2': {
+    title: 'CSAT Improvement via CTQ Alignment & Root Cause Elimination',
+    company: 'International Flavors & Fragrances',
+    method: 'Balanced Scorecard',
+    problem: 'Customer satisfaction scores declining due to product inconsistency and high error rates in fragrance formulation batches.',
+    tools: ['CTQ Tree', 'DMAIC', 'Root Cause Analysis', 'BSC', 'Digital Kaizen Platform', 'Error Proofing'],
+    impact: 'Improved',
+    impactDesc: 'CSAT scores with reduced error rates',
+    result: 'CSAT improved measurably. Error rates reduced via systematic root cause elimination. Digital Kaizen platform accelerated idea-to-impact cycle.',
+    duration: '10 months',
+    team: 'Customer Success, Quality, Production'
+  },
+  'iff-3': {
+    title: 'Balanced Scorecard & Process Capability Governance Deployment',
+    company: 'International Flavors & Fragrances',
+    method: 'PDCA',
+    problem: 'No standardized governance framework for plant operations. Process capability not monitored systematically.',
+    tools: ['Balanced Scorecard', 'SPC', 'Cp/Cpk', 'OCAP', 'Control Charts', 'PDCA'],
+    impact: 'Cpk ≥ 1.33',
+    impactDesc: 'consistently achieved on critical parameters',
+    result: 'BSC with 16 KPIs deployed. Cp/Cpk monitoring at 8 critical parameters. Governance model replicated to 2 additional production lines.',
+    duration: '6 months',
+    team: 'Plant Manager, Quality, Process Engineering'
+  },
+  'qh-1': {
+    title: 'Lifecycle Cost Optimization via Lean Diagnostics & ROI Prioritization',
+    company: 'Quick Heal Technologies',
+    method: 'DMAIC',
+    problem: 'IT product lifecycle costs rising without visibility into waste sources. Manual processes consuming disproportionate effort.',
+    tools: ['DMAIC', 'Lean Diagnostics', 'VSM', 'RPA', 'Poka-Yoke', 'Pareto Analysis', 'ROI Matrix'],
+    impact: 'Optimized',
+    impactDesc: 'lifecycle cost structures via RPA',
+    result: 'Manual bottlenecks eliminated via RPA-enabled redesign. Top 3 cost drivers addressed. ROI-prioritized improvement backlog established.',
+    duration: '7 months',
+    team: 'Operations, IT, Finance, Process Owners'
+  },
+  'qh-2': {
+    title: 'CTQ-Based Executive KPI Framework for Decision Intelligence',
+    company: 'Quick Heal Technologies',
+    method: 'Balanced Scorecard',
+    problem: 'Executive decisions made without structured data. KPIs not linked to customer CTQs or business outcomes.',
+    tools: ['CTQ Tree', 'Balanced Scorecard', 'KPI Framework', 'DMAIC', 'Green Belt Mentoring'],
+    impact: 'Enterprise-wide',
+    impactDesc: 'CTQ KPI framework adoption',
+    result: 'Executive visibility transformed. Data-driven culture embedded. CTQ KPI framework adopted across all business units.',
+    duration: '5 months',
+    team: 'Executive Team, Finance, Strategy, CI Team'
+  },
+  'sg-1': {
+    title: 'OEE Improvement via TPM Deployment & Lean Flow Optimization',
+    company: 'Saint Gobain India Pvt. Ltd',
+    method: 'PDCA',
+    problem: 'Overall Equipment Effectiveness below target due to unplanned breakdowns and inefficient maintenance practices.',
+    tools: ['TPM', 'OEE', 'MTBF/MTTR', 'Lean Flow', 'Autonomous Maintenance', 'Planned Maintenance'],
+    impact: 'Improved',
+    impactDesc: 'OEE and asset productivity',
+    result: 'Chronic breakdowns eliminated. MTBF increased significantly. Buffer inventories reduced. Throughput increased post Lean flow redesign.',
+    duration: '14 months',
+    team: 'Maintenance, Production, Engineering, TPM Pillar Teams'
+  },
+  'sg-2': {
+    title: 'Process Capability Improvement via Six Sigma DMAIC Projects',
+    company: 'Saint Gobain India Pvt. Ltd',
+    method: 'DMAIC',
+    problem: 'High variation in glass coating thickness causing rejects and customer complaints. Cpk below 1.0 on critical parameters.',
+    tools: ['DMAIC', 'SPC', 'Gage R&R', 'Standard Work', 'Poka-Yoke', 'Control Charts', '5 Why'],
+    impact: 'Cpk ≥ 1.33',
+    impactDesc: 'achieved on critical parameters',
+    result: 'Process variation significantly reduced. Cpk target consistently met. Standard Work and control interlocks sustained the improvement.',
+    duration: '9 months',
+    team: 'Quality, Production, Process Engineering'
+  },
+  'sg-3': {
+    title: 'Shop-Floor Kaizen Events & Lean Capability Workshops',
+    company: 'Saint Gobain India Pvt. Ltd',
+    method: 'PDCA',
+    problem: 'Low CI engagement at shop-floor level. Improvement ideas not captured or acted upon systematically.',
+    tools: ['Kaizen', '5S', 'Standard Work', 'PDCA', 'Lean Workshops', 'Idea Management System'],
+    impact: '12',
+    impactDesc: 'focused Kaizen events executed',
+    result: 'CI culture embedded across 3 production areas. 5S and Standard Work implemented per Kaizen event. Best practices horizontally deployed.',
+    duration: '18 months',
+    team: 'Shop Floor Operators, Supervisors, CI Team'
+  },
+  'ab-1': {
+    title: 'World Class Manufacturing Cost Deployment Program',
+    company: 'Aditya Birla Group',
+    method: 'Balanced Scorecard',
+    problem: 'No structured cost loss categorization across manufacturing sites. Productivity improvement efforts were uncoordinated.',
+    tools: ['WCM Framework', 'Cost Deployment', 'BSC', 'Loss Analysis', 'FMEA', 'Control Charts'],
+    impact: 'Significant',
+    impactDesc: 'productivity and cost improvements',
+    result: 'WCM cost deployment model implemented. Top loss categories identified and eliminated. Balanced Scorecard governance operational across sites.',
+    duration: '24 months',
+    team: 'Plant Management, Production, Finance, Quality'
+  },
+  'ab-2': {
+    title: 'FMEA & Control Chart Deployment for Process Standardization',
+    company: 'Aditya Birla Group',
+    method: 'DMAIC',
+    problem: 'High defect rate in textile manufacturing. No risk assessment framework. Control systems informal and inconsistent.',
+    tools: ['DMAIC', 'FMEA', 'RPN Analysis', 'SPC', 'Control Charts', '7 QC Tools', 'Poka-Yoke'],
+    impact: 'Controlled',
+    impactDesc: 'defect rate; control systems across 3 sites',
+    result: 'FMEA risk matrix deployed. Control charts active. Process standardized across 3 production sites. Cross-site model documented and replicated.',
+    duration: '12 months',
+    team: 'Quality, Production, Maintenance, Process Engineers'
+  },
+  'ab-3': {
+    title: 'Cross-Site CI Capability Building Using PDCA & 7 QC Tools',
+    company: 'Aditya Birla Group',
+    method: 'PDCA',
+    problem: 'CI capability fragmented across sites. No common methodology. 40+ front-line staff with no structured problem-solving training.',
+    tools: ['PDCA', '7 QC Tools', 'Kaizen', 'Root Cause Analysis', 'CI Curriculum', 'Capability Assessment'],
+    impact: '40+',
+    impactDesc: 'practitioners trained across 3 sites',
+    result: 'Cross-site CI capability built and sustained. Best-practice site became internal benchmark. Knowledge management system established.',
+    duration: '30 months',
+    team: 'Multi-site Teams, HR, Plant Managers'
+  },
+  'jk-1': {
+    title: 'Project Cost Control via CPM Scheduling & Variance Analysis',
+    company: 'JK Cement',
+    method: 'PDCA',
+    problem: 'Capital project cost overruns and schedule slippages due to lack of structured planning and monitoring systems.',
+    tools: ['CPM Scheduling', 'Variance Analysis', 'SPI/CPI', 'Milestone Governance', 'PDCA', 'Process Mapping'],
+    impact: 'Improved',
+    impactDesc: 'project cost adherence',
+    result: 'CPM scheduling became standard practice. SPI and CPI tracked fortnightly. Lessons learned documented for future project templates.',
+    duration: 'Multiple Projects',
+    team: 'Project Team, Finance, Engineering, Site Supervisors'
+  },
+  'jk-2': {
+    title: 'Quality Compliance System via QC Checklists & Risk Mitigation',
+    company: 'JK Cement',
+    method: 'Balanced Scorecard',
+    problem: 'No formal QC system. Quality compliance depended on individual expertise rather than standardized checklists.',
+    tools: ['QC Checklists', 'Risk Mitigation', 'BSC', 'Process Mapping', 'Milestone Governance'],
+    impact: 'Established',
+    impactDesc: 'foundational quality compliance system',
+    result: 'Structured QC checklists deployed across all project phases. Non-conformance costs reduced. Foundation for lifelong CI mindset established.',
+    duration: '4 years',
+    team: 'Project Engineers, QC Team, Site Supervisors'
+  }
+};
+
+function openModal(id) {
+  const p = projects[id];
+  if (!p) return;
+  document.getElementById('modalTitle').textContent = p.title;
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-section">
+      <div class="modal-section-title">Company & Method</div>
+      <p><strong>${p.company}</strong> &nbsp;·&nbsp; ${p.method} &nbsp;·&nbsp; Duration: ${p.duration}</p>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">Problem Statement</div>
+      <p>${p.problem}</p>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">Key Impact</div>
+      <p><span class="impact-stat">${p.impact}</span><span class="impact-desc">${p.impactDesc}</span></p>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">Results & Outcome</div>
+      <p>${p.result}</p>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">Tools & Methods Used</div>
+      <div class="tools-list">${p.tools.map(t => `<span class="tool-chip">${t}</span>`).join('')}</div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">Team</div>
+      <p>${p.team}</p>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+function filterCompany(company) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.company-section').forEach(s => {
+    if (company === 'all' || s.dataset.company === company) {
+      s.classList.remove('hidden');
+    } else {
+      s.classList.add('hidden');
+    }
+  });
+}
+</script>
+
+</body>
+</html>

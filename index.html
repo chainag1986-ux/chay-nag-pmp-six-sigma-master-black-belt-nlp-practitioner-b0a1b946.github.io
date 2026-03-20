@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naga Chaitanya | Six Sigma Master Black Belt</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0f1e;
+    --navy2: #111827;
+    --navy3: #1a2540;
+    --gold: #c9a84c;
+    --gold2: #e8c97a;
+    --gold-light: #f5e4b0;
+    --text: #e8e4dc;
+    --text-muted: #8a9ab5;
+    --border: rgba(201,168,76,0.2);
+    --accent: #4a90d9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,15,30,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted); text-decoration: none;
+    font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(74,144,217,0.06) 0%, transparent 60%);
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto; position: relative;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid var(--border);
+    padding: 0.4rem 1rem; border-radius: 2rem; margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-subtitle {
+    font-size: 1.05rem; color: var(--text-muted);
+    margin-bottom: 2rem; max-width: 480px;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 0.85rem 2rem; border-radius: 4px;
+    text-decoration: none; font-weight: 500; font-size: 0.88rem;
+    letter-spacing: 0.05em; transition: all 0.3s;
+  }
+  .btn-primary:hover { background: var(--gold2); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid var(--border); color: var(--text);
+    padding: 0.85rem 2rem; border-radius: 4px;
+    text-decoration: none; font-size: 0.88rem;
+    letter-spacing: 0.05em; transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+  }
+  .stat-card {
+    background: var(--navy3);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.8rem;
+    position: relative; overflow: hidden;
+    animation: fadeUp 0.8s ease both;
+  }
+  .stat-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .stat-card:nth-child(2) { animation-delay: 0.1s; }
+  .stat-card:nth-child(3) { animation-delay: 0.2s; }
+  .stat-card:nth-child(4) { animation-delay: 0.3s; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 700; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.4rem; letter-spacing: 0.05em; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 4rem; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700; color: #fff;
+    margin-bottom: 3rem;
+  }
+  .divider {
+    height: 1px; background: var(--border);
+    margin: 0 4rem;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid; grid-template-columns: 2fr 1fr; gap: 4rem; align-items: start;
+  }
+  .about-text { font-size: 1.05rem; color: var(--text-muted); line-height: 1.9; }
+  .about-text strong { color: var(--text); font-weight: 500; }
+
+  .skills-list { display: flex; flex-direction: column; gap: 0.6rem; }
+  .skill-tag {
+    background: var(--navy3); border: 1px solid var(--border);
+    border-radius: 4px; padding: 0.6rem 1rem;
+    font-size: 0.82rem; color: var(--text-muted);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .skill-tag::before { content: '◆'; color: var(--gold); font-size: 0.5rem; }
+
+  /* ── EXPERIENCE TIMELINE ── */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative; margin-bottom: 4rem;
+    padding-left: 2rem;
+  }
+  .timeline-dot {
+    position: absolute; left: -2.4rem; top: 0.3rem;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--navy); border: 2px solid var(--gold);
+  }
+  .timeline-dot.active { background: var(--gold); }
+
+  .timeline-period {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .timeline-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; color: #fff;
+    margin-bottom: 0.2rem;
+  }
+  .timeline-company {
+    font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.2rem;
+  }
+
+  .impact-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem; margin-top: 1rem;
+  }
+  .impact-card {
+    background: var(--navy3); border: 1px solid var(--border);
+    border-radius: 6px; padding: 1.2rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .impact-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .impact-category {
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .impact-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+  .impact-text strong { color: var(--gold2); font-weight: 500; }
+
+  /* ── CERTIFICATIONS ── */
+  .certs-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .cert-card {
+    background: var(--navy3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .cert-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .cert-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: linear-gradient(90deg, var(--gold), transparent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .cert-card:hover::after { transform: scaleX(1); }
+  .cert-icon {
+    font-size: 1.8rem; margin-bottom: 1rem;
+  }
+  .cert-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.3rem;
+  }
+  .cert-body { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+  .cert-year { font-size: 0.75rem; color: var(--gold); letter-spacing: 0.1em; }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 1.2rem; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.2rem; background: var(--navy3);
+    border: 1px solid var(--border); border-radius: 6px;
+    transition: border-color 0.3s;
+  }
+  .contact-item:hover { border-color: var(--gold); }
+  .contact-icon { color: var(--gold); font-size: 1.1rem; margin-top: 0.1rem; }
+  .contact-label { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .contact-value { font-size: 0.9rem; color: var(--text); }
+  .contact-value a { color: var(--gold); text-decoration: none; }
+  .contact-value a:hover { text-decoration: underline; }
+
+  .profile-summary {
+    background: var(--navy3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 2.5rem;
+    position: relative;
+  }
+  .profile-summary::before {
+    content: '"';
+    position: absolute; top: 1rem; left: 2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; color: var(--gold); opacity: 0.15; line-height: 1;
+  }
+  .profile-summary p { font-size: 1rem; color: var(--text-muted); line-height: 1.9; position: relative; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 100%;
+  }
+  footer p { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .divider { margin: 0 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Naga Chaitanya</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag">Six Sigma Master Black Belt · PMP · NLP Practitioner</div>
+      <h1>Naga<br><span>Chaitanya</span></h1>
+      <p class="hero-subtitle">Global Continuous Improvement leader with 17+ years driving cross-functional transformation. From Value Stream Mapping to sustained control — delivering measurable gains in cycle time, cost, and fulfillment reliability.</p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn-primary">View Experience</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-number">17+</div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">7</div>
+        <div class="stat-label">Global Companies</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">88%</div>
+        <div class="stat-label">On-Time Delivery (from 68%)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">60%</div>
+        <div class="stat-label">Reporting Effort Reduced</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">Who I Am</div>
+    <h2 class="section-title">Profile</h2>
+    <div class="about-grid">
+      <div>
+        <p class="about-text">
+          A <strong>Six Sigma Master Black Belt</strong> and global <strong>Continuous Improvement leader</strong> with a proven record of leading end-to-end change across multi-site operations. Known for converting strategy into execution through <strong>structured governance</strong>, data-driven problem solving, and strong stakeholder alignment.<br><br>
+          My expertise spans DMAIC, Value Stream Mapping, Kaizen facilitation, FMEA, SPC, and TPM deployment — with consistent results across manufacturing, IT services, distribution, and specialty chemicals industries.
+        </p>
+      </div>
+      <div>
+        <div class="skills-list">
+          <div class="skill-tag">Six Sigma DMAIC / DFSS</div>
+          <div class="skill-tag">Value Stream Mapping</div>
+          <div class="skill-tag">Kaizen & PDCA</div>
+          <div class="skill-tag">PMP / PMO Governance</div>
+          <div class="skill-tag">Design Thinking</div>
+          <div class="skill-tag">TQM / Balanced Scorecard</div>
+          <div class="skill-tag">SPC, FMEA, Control Charts</div>
+          <div class="skill-tag">NLP Practitioner</div>
+          <div class="skill-tag">TPM Facilitator</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Career Journey</div>
+    <h2 class="section-title">Work Experience</h2>
+
+    <div class="timeline">
+
+      <!-- ICERTIS -->
+      <div class="timeline-item">
+        <div class="timeline-dot active"></div>
+        <div class="timeline-period">Aug 2022 – Present · Pune, India</div>
+        <div class="timeline-role">Lead Consultant – Delivery Excellence & PMO</div>
+        <div class="timeline-company">ICERTIS Solutions Pvt Ltd</div>
+        <div class="impact-grid">
+          <div class="impact-card">
+            <div class="impact-category">💰 Financial</div>
+            <div class="impact-text">Improved revenue predictability and reduced operational reporting effort by <strong>60%</strong> through DMAIC-driven workflow automation and governance standardization.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">🤝 Customer / Stakeholder</div>
+            <div class="impact-text">Increased on-time delivery from <strong>68% to 88%</strong> by implementing SLA-based stage-gate controls and escalation governance.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">⚙️ Internal Process</div>
+            <div class="impact-text">Reduced process variation by <strong>30%</strong> through Value Stream Mapping, RAID standardization, and control plan deployment.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">📈 Learning & Growth</div>
+            <div class="impact-text">Elevated PMO maturity by embedding PDCA, Kaizen facilitation, and structured Lean governance across global delivery teams.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ingram Micro -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Feb 2021 – Jul 2022 · Mumbai, India</div>
+        <div class="timeline-role">Senior Manager – Business Process Excellence</div>
+        <div class="timeline-company">Ingram Micro India Pvt Ltd</div>
+        <div class="impact-grid">
+          <div class="impact-card">
+            <div class="impact-category">💰 Financial</div>
+            <div class="impact-text">Delivered <strong>3.5% Opex savings</strong> through Lean cost deployment and waste elimination using VSM and Pareto analysis.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">🤝 Customer / Stakeholder</div>
+            <div class="impact-text">Improved service stability across operations by deploying <strong>SQDP dashboards</strong> and Daily Management Systems.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">⚙️ Internal Process</div>
+            <div class="impact-text">Standardized cross-functional workflows through DMAIC-led process redesign and <strong>FMEA risk mitigation</strong>.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">📈 Learning & Growth</div>
+            <div class="impact-text">Mentored <strong>5 Green Belt and 3 Black Belt</strong> projects, institutionalizing structured problem-solving capability.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IFF -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Nov 2019 – Feb 2021 · Chennai, India</div>
+        <div class="timeline-role">Process Excellence CI</div>
+        <div class="timeline-company">International Flavors & Fragrances</div>
+        <div class="impact-grid">
+          <div class="impact-card">
+            <div class="impact-category">💰 Financial</div>
+            <div class="impact-text">Reduced operational loss exposure using <strong>KPI-KMI-KAI governance</strong> and Cost of Poor Quality analysis.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">🤝 Customer / Stakeholder</div>
+            <div class="impact-text">Improved CSAT and reduced error rates via <strong>DMAIC-based root cause elimination</strong> and CTQ alignment.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">⚙️ Internal Process</div>
+            <div class="impact-text">Implemented Balanced Scorecard and process capability monitoring (<strong>SPC, Cp/Cpk</strong>) to strengthen governance.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">📈 Learning & Growth</div>
+            <div class="impact-text">Deployed <strong>digital Kaizen tracking platform</strong> enhancing CI adoption and idea-to-impact conversion.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Heal -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Aug 2018 – Nov 2019 · Pune, India</div>
+        <div class="timeline-role">Business Excellence Manager</div>
+        <div class="timeline-company">Quick Heal</div>
+        <div class="impact-grid">
+          <div class="impact-card">
+            <div class="impact-category">💰 Financial</div>
+            <div class="impact-text">Optimized lifecycle cost structures through <strong>Lean diagnostics</strong> and ROI-prioritized process improvement initiatives.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">🤝 Customer / Stakeholder</div>
+            <div class="impact-text">Strengthened executive visibility and decision-making using <strong>CTQ-based KPI frameworks</strong>.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">⚙️ Internal Process</div>
+            <div class="impact-text">Reduced manual bottlenecks through <strong>RPA-enabled process redesign</strong> and Poka-Yoke standardization.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">📈 Learning & Growth</div>
+            <div class="impact-text">Institutionalized DMAIC and <strong>Green Belt mentoring</strong> to build sustainable CI culture.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saint Gobain -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Nov 2016 – Jul 2018 · Bharuch, India</div>
+        <div class="timeline-role">Process Excellence Manager</div>
+        <div class="timeline-company">Saint Gobain India Pvt. Ltd</div>
+        <div class="impact-grid">
+          <div class="impact-card">
+            <div class="impact-category">💰 Financial</div>
+            <div class="impact-text">Improved <strong>OEE and asset productivity</strong> via TPM deployment and Lean flow optimization.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">🤝 Customer / Stakeholder</div>
+            <div class="impact-text">Reduced chronic breakdowns through <strong>RCA (5 Why, Pareto)</strong> and SPC-based monitoring.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">⚙️ Internal Process</div>
+            <div class="impact-text">Improved process capability through <strong>Six Sigma DMAIC projects</strong> and Standard Work implementation.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">📈 Learning & Growth</div>
+            <div class="impact-text">Facilitated <strong>Kaizen events and Lean workshops</strong> strengthening shop-floor CI capability.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aditya Birla -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Jan 2012 – Oct 2016 · Anantapur, India</div>
+        <div class="timeline-role">Operational Excellence Lead</div>
+        <div class="timeline-company">Aditya Birla Group</div>
+        <div class="impact-grid">
+          <div class="impact-card">
+            <div class="impact-category">💰 Financial</div>
+            <div class="impact-text">Delivered productivity and cost improvements using <strong>World Class Manufacturing</strong> cost deployment frameworks.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">🤝 Customer / Stakeholder</div>
+            <div class="impact-text">Enhanced operational reliability via <strong>Balanced Scorecard governance</strong> and performance transparency.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">⚙️ Internal Process</div>
+            <div class="impact-text">Strengthened control systems through <strong>FMEA, Control Charts</strong>, and process standardization.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">📈 Learning & Growth</div>
+            <div class="impact-text">Built cross-site CI capability using <strong>PDCA cycles and 7 QC tools</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JK Cement -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Aug 2008 – Jan 2012 · Mudhol, India</div>
+        <div class="timeline-role">Project Engineer</div>
+        <div class="timeline-company">JK Cement</div>
+        <div class="impact-grid">
+          <div class="impact-card">
+            <div class="impact-category">💰 Financial</div>
+            <div class="impact-text">Improved project cost adherence using <strong>CPM scheduling</strong> and variance analysis.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">🤝 Customer / Stakeholder</div>
+            <div class="impact-text">Ensured quality compliance via <strong>structured QC checklists</strong> and risk mitigation planning.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">⚙️ Internal Process</div>
+            <div class="impact-text">Strengthened execution discipline through <strong>milestone governance</strong> and process mapping.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-category">📈 Learning & Growth</div>
+            <div class="impact-text">Developed foundational <strong>Lean and structured problem-solving</strong> mindset through engineering project exposure.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-inner">
+    <div class="section-label">Credentials</div>
+    <h2 class="section-title">Certifications</h2>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🏆</div>
+        <div class="cert-name">Six Sigma Master Black Belt</div>
+        <div class="cert-body">ISI Pune (ISIP-EPN-SSMBB-20-21-02-02)</div>
+        <div class="cert-year">December 2020</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📋</div>
+        <div class="cert-name">PMP – Project Management Professional</div>
+        <div class="cert-body">PMI Certified</div>
+        <div class="cert-year">Active</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🌐</div>
+        <div class="cert-name">EFQM Business Excellence Assessor</div>
+        <div class="cert-body">CII (CII-IQ/2019/FEB/357)</div>
+        <div class="cert-year">February 2019</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🔧</div>
+        <div class="cert-name">Lean Practitioner</div>
+        <div class="cert-body">Lean Management Institute</div>
+        <div class="cert-year">January 2018</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🧠</div>
+        <div class="cert-name">Neuro Linguistic Practitioner</div>
+        <div class="cert-body">NLP Institute Pune</div>
+        <div class="cert-year">July 2025</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">⚙️</div>
+        <div class="cert-name">TPM Facilitator</div>
+        <div class="cert-body">CII-ITC Centre of Excellence (CII-IQ/2018/JUL/988)</div>
+        <div class="cert-year">August 2018</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Let's Connect</div>
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">Uttam Enclave, Pune 411067, India</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value"><a href="tel:+916309625556">+91 63096 25556</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value"><a href="mailto:chai.nag1986@gmail.com">chai.nag1986@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🔗</div>
+          <div>
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-value"><a href="https://www.linkedin.com/in/chay-nag-pmp-six-sigma-master-black-belt-nlp-practitioner-b0a1b946/" target="_blank">View LinkedIn Profile →</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🎓</div>
+          <div>
+            <div class="contact-label">Education</div>
+            <div class="contact-value">B.Tech Chemical Engineering<br>RVR&JC College of Engineering, Guntur (2004–2008)</div>
+          </div>
+        </div>
+      </div>
+      <div class="profile-summary">
+        <p>
+          Open to consulting engagements, leadership roles, and speaking opportunities in Continuous Improvement, Lean Six Sigma, PMO Excellence, and Operational Transformation. With a track record spanning manufacturing, IT services, FMCG, and distribution — I bring structured, data-driven solutions to complex operational challenges.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Naga Chaitanya · Six Sigma Master Black Belt</p>
+  <p style="color:var(--gold);font-size:0.78rem;">Pune, India · chai.nag1986@gmail.com</p>
+</footer>
+
+</body>
+</html>
